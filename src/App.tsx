@@ -9,8 +9,10 @@ import { DownloadProgress } from "./components/DownloadProgress";
 import { checkVersion } from "./utils/check-version";
 import { db } from "./utils/db";
 import { useLiveQuery } from "dexie-react-hooks";
+import HairDryerPage from "./pages/HairDryerPage";
 
 function App() {
+  const [showDemo, setShowDemo] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
   const [images, setImages] = useState<string[]>([]);
   const [isDownloading, setIsDownloading] = useState(false);
@@ -136,8 +138,28 @@ function App() {
     }
   });
 
+  if (showDemo) {
+    return (
+      <div>
+        <button
+          onClick={() => setShowDemo(false)}
+          className="fixed bottom-6 right-6 z-50 px-6 py-3 bg-gray-900 text-white rounded-full shadow-lg hover:bg-gray-800 transition-all hover:scale-105"
+        >
+          返回下载器
+        </button>
+        <HairDryerPage />
+      </div>
+    );
+  }
+
   return (
     <div>
+      <button
+        onClick={() => setShowDemo(true)}
+        className="fixed bottom-6 right-6 z-50 px-6 py-3 bg-gray-900 text-white rounded-full shadow-lg hover:bg-gray-800 transition-all hover:scale-105"
+      >
+        查看吹风机页面 Demo
+      </button>
       <Indicator onClick={() => setIsOpen(!isOpen)} />
       <Home
         urls={images}
